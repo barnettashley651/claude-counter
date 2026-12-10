@@ -48,3 +48,28 @@ A minimal browser extension that shows token count, cache timer, and usage bars 
 ## License
 
 MIT
+
+
+## Release Checklist
+
+For maintainers — steps to cut a new release.
+
+### Pre-Release
+- [ ] All merged PRs have CHANGELOG entry
+- [ ] GitHub Actions green on `main`
+- [ ] `./mvnw clean verify` passes locally
+- [ ] Staging env smoke-tested against production-like data
+
+### Tag & Publish
+- [ ] Update `pom.xml` version (semver)
+- [ ] Update CHANGELOG header with date
+- [ ] `git commit -am 'Release v1.3.0' && git tag v1.3.0`
+- [ ] `git push && git push --tags`
+- [ ] GitHub Release created with auto-generated changelog
+- [ ] Docker images pushed and tagged
+
+### Post-Release
+- [ ] Announcement in Discord + newsletter
+- [ ] Changelog tweet/LinkedIn
+- [ ] Update roadmap backlog
+- [ ] Celebrate 🎉

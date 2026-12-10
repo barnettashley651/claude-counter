@@ -73,3 +73,39 @@ For maintainers — steps to cut a new release.
 - [ ] Changelog tweet/LinkedIn
 - [ ] Update roadmap backlog
 - [ ] Celebrate 🎉
+
+
+## Run with Docker
+
+### Single command
+```bash
+docker run -d \
+  --name claude-counter \
+  -p 8080:8080 \
+  -e claude-counter_DATABASE_URL=jdbc:sqlite:/data/claude-counter.db \
+  -e claude-counter_JWT_SECRET=changeme \
+  -v $(pwd)/data:/data \
+  barnettashley651/claude-counter:latest
+```
+
+### Docker Compose (recommended)
+```yaml
+version: '3.8'
+services:
+  claude-counter:
+    image: barnettashley651/claude-counter:latest
+    environment:
+      claude-counter_DATABASE_URL: jdbc:postgresql://db:5432/claude-counter
+      claude-counter_JWT_SECRET: secret
+    ports: ["8080:8080"]
+    depends_on: [db]
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: secret }
+    volumes: [pgdata:/var/lib/postgresql/data]
+volumes: { pgdata: }
+```
+
+```bash
+docker compose up -d
+```
